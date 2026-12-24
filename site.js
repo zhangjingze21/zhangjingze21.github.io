@@ -20,15 +20,22 @@
   };
   document.getElementById("name").textContent = data.name;
   document.getElementById("chinese-name").textContent = data.chineseName || "";
-  document.getElementById("role").textContent = data.role || "";
   document.getElementById("footer-name").textContent = data.name;
-  document.title = `${data.name} | Publications & Preprints`;
   document.getElementById("updates").hidden = data.showUpdates !== true;
   document.getElementById("updates-nav").hidden = data.showUpdates !== true;
   data.introduction.forEach(content => {
     const paragraph = el("p", "");
     const segments = Array.isArray(content) ? content : [{ text: content }];
-    segments.forEach(segment => paragraph.append(safeLink(segment.text, segment.url) || document.createTextNode(segment.text)));
+    segments.forEach(segment => {
+      const node = safeLink(segment.text, segment.url) || document.createTextNode(segment.text);
+      if (segment.strong) {
+        const strong = el("strong");
+        strong.append(node);
+        paragraph.append(strong);
+      } else {
+        paragraph.append(node);
+      }
+    });
     document.getElementById("introduction").append(paragraph);
   });
   if (data.photo) {
@@ -37,11 +44,82 @@
     image.alt = data.photoAlt || `Portrait of ${data.name}`;
     document.getElementById("portrait").replaceWith(image);
   }
+  const qrContact = ({ label, qrCode }) => {
+    const dialog = el("dialog", "contact-dialog");
+    if (!dialog.showModal) return safeLink(label, qrCode);
+
+    const trigger = el("button", "contact-trigger", label);
+    trigger.type = "button";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    dialog.setAttribute("aria-label", label);
+    const header = el("div", "contact-header");
+    const close = el("button", "contact-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close");
+    header.append(el("h2", "", label), close);
+    const image = el("img", "contact-code");
+    image.alt = `Scan this QR code to add ${data.name} on ${label}`;
+    dialog.append(header, image);
+    document.body.append(dialog);
+
+    trigger.addEventListener("click", () => {
+      if (!image.src) image.src = qrCode;
+      dialog.showModal();
+    });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    return trigger;
+  };
   const profileLinks = document.getElementById("profile-links");
   data.links.filter(item => item.hidden !== true).forEach((item, index) => {
     if (index) profileLinks.append(el("span", "separator", "/"));
-    profileLinks.append(safeLink(item.label, item.url) || el("span", "pending-link", item.label));
+    const link = item.qrCode ? qrContact(item) : safeLink(item.label, item.url);
+    profileLinks.append(link || el("span", "pending-link", item.label));
   });
+  const citationButton = (paper, copy) => {
+    const button = el("button", "copy-citation", "BibTeX");
+    button.type = "button";
+    button.title = "Copy BibTeX";
+    button.setAttribute("aria-label", `Copy BibTeX for ${paper.title}`);
+    const status = el("span", "sr-only");
+    status.setAttribute("role", "status");
+    copy.append(status);
+    let reset;
+    let manualCopy;
+    button.addEventListener("click", async () => {
+      if (manualCopy) {
+        manualCopy.remove();
+        manualCopy = null;
+        button.textContent = "BibTeX";
+        button.setAttribute("aria-label", `Copy BibTeX for ${paper.title}`);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(paper.bibtex);
+        clearTimeout(reset);
+        button.textContent = "Copied!";
+        status.textContent = "BibTeX copied to clipboard.";
+        reset = setTimeout(() => {
+          button.textContent = "BibTeX";
+          status.textContent = "";
+        }, 2000);
+      } catch {
+        manualCopy = el("textarea", "citation-text");
+        manualCopy.readOnly = true;
+        manualCopy.rows = 7;
+        manualCopy.value = paper.bibtex;
+        manualCopy.setAttribute("aria-label", "Select and copy the BibTeX citation");
+        copy.append(manualCopy);
+        button.textContent = "Hide BibTeX";
+        button.setAttribute("aria-label", "Hide BibTeX");
+        manualCopy.focus();
+        manualCopy.select();
+      }
+    });
+    return button;
+  };
   const paperCard = paper => {
     const article = el("article", "research-item");
     const image = el("img", "research-image");
@@ -64,6 +142,7 @@
       const link = safeLink(item.label, item.url);
       if (link) projectLinks.append(link);
     });
+    if (paper.bibtex) projectLinks.append(citationButton(paper, copy));
     if (projectLinks.childElementCount) copy.append(projectLinks);
     if (paper.placeholder) copy.append(el("div", "placeholder-note", "Placeholder · 待替换为真实论文"));
     article.append(image, copy);

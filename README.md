@@ -1,6 +1,6 @@
 # Personal academic homepage
 
-A single-page homepage inspired by the clean layout of Cheng Chi's website. It contains Jingze Zhang's confirmed biography, an approved transparent portrait with his cat, email, Google Scholar and GitHub links, two conference papers in Publications, and one paper in Preprints. Updates is retained but hidden by default. The CV entry is hidden until a file is supplied.
+A single-page academic homepage for Jingze Zhang, with a cat avatar, biography, contact links, publications and preprints. Updates is hidden by default. The CV entry is hidden until a file is supplied.
 
 ## Preview
 
@@ -25,11 +25,17 @@ See [GitHub's setup guide](https://docs.github.com/en/pages/getting-started-with
 
 ## Add your content
 
-Edit `content.js` to update the name, Chinese name, role, biography, profile links, publications, preprints, and updates. Put your portrait and paper figures in `assets/`, then reference their relative paths.
+Edit `content.js` to update the name, Chinese name, biography, profile links, publications, preprints, and updates. Put your portrait and paper figures in `assets/`, then reference their relative paths.
+
+The WeChat entry opens `assets/wechat-qr.png` in a dialog. This image encodes only the scanned WeChat link. Keep the full contact card outside the repository and verify the new code against the original after any change.
+
+The tab icons, Apple touch icon, and Open Graph and X card metadata are in `index.html`. The 1200 × 630 share image is `assets/social.png`. Update the absolute URLs there if the site moves.
+
+Each paper can include a `bibtex` string. The BibTeX button copies it directly and falls back to selectable text when clipboard access is unavailable.
 
 Put accepted conference or journal papers in `publications` and preprints in `preprints`. Move a paper into `publications` and update its venue when accepted. Both sections use the same paper layout; an empty section and its navigation entry are hidden automatically.
 
-Biography paragraphs may be plain strings or arrays of `{ text, url }` segments for inline links. Your name is automatically emphasized in each paper's author list. Set `equalContribution: true` for papers using an asterisk to indicate equal contribution.
+Biography paragraphs may be plain strings or arrays of text segments. Add `url` for an inline link or `strong: true` for emphasis. Your name is automatically emphasized in each paper's author list. Set `equalContribution: true` for papers using an asterisk to indicate equal contribution.
 
 Set `showUpdates` to `true` to display both the Updates section and its navigation entry. The update entries are preserved while hidden.
 
@@ -47,12 +53,12 @@ Each entry may also have a `url` to make the title a link. Set `hidden: true` on
 
 ## Publication sources
 
-Metadata was checked against the authors' project pages and paper records on 2026-10-05:
-
-- [LARA](https://lmy1001.github.io/ICML26_LARA/) — ICML 2026.
+- [SoccerBot](https://soccerbot-humanoid.github.io/) — [Playing Soccer Like Humans Do](https://arxiv.org/abs/2611.06564), CoRL 2026.
+- [BeyondContact](https://daydreamer-f.github.io/BeyondContact/) — [arXiv preprint, 2026](https://arxiv.org/abs/2612.08389). Zhenyu Wei and Jingze Zhang contributed equally.
+- [LARA](https://lmy1001.github.io/ICML26_LARA/) — [ICML 2026 proceedings](https://proceedings.mlr.press/v306/liu26bl.html).
 - [Spatial-Temporal Multi-Scale Quantization](https://sites.google.com/view/msquantizer) — arXiv preprint, 2025; Zan Wang and Jingze Zhang contributed equally.
 - [Move as You Say, Interact as You Can](https://afford-motion.github.io/) — CVPR 2024, Highlight.
 
-Each paper's `imageSource` records where its local figure came from. These are figures from the corresponding papers, displayed without cropping.
+Each paper's `imageSource` records where its local figure came from. Figures from the papers and project pages are displayed without cropping.
 
 The project uses local HTML, CSS, JavaScript, and image assets, with no build step or external font, analytics, or package dependency. The sibling `sources/` directory is synced reference material and is not part of this website.

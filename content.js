@@ -3,12 +3,15 @@
 window.homepageContent = {
   name: "Jingze Zhang",
   chineseName: "张竞择",
-  role: "Ph.D. Student, Peking University · Research Intern, BIGAI",
   introduction: [
     [
-      { text: "I am a second-year Ph.D. student at " },
+      { text: "I am a Ph.D. student at " },
       { text: "Peking University", url: "https://english.pku.edu.cn/" },
-      { text: "’s School of Intelligence Science and Technology, advised by Prof. Song-Chun Zhu. My research focuses on humanoid loco-manipulation." }
+      { text: "’s School of Intelligence Science and Technology, advised by " },
+      { text: "Prof. Song-Chun Zhu", url: "https://www.zhusongchun.net/" },
+      { text: ". I earned my bachelor’s degree from the Department of Automation at " },
+      { text: "Tsinghua University", url: "https://www.tsinghua.edu.cn/en/" },
+      { text: " in 2025." }
     ],
     [
       { text: "I am also a research intern at " },
@@ -19,23 +22,62 @@ window.homepageContent = {
       { text: "Siyuan Huang", url: "https://siyuanhuang.com/" },
       { text: "." }
     ],
-    "Prior to that, I earned my bachelor’s degree from Tsinghua University’s Department of Automation in 2025."
+    [
+      { text: "My current focus is on building " },
+      { text: "System 0 for humanoids", strong: true },
+      { text: ". I envision a universal System 0 that enables humanoid robots to execute diverse tasks with precision, agility, and robustness, while providing a unified interface for higher-level intelligence." }
+    ]
   ],
-  photo: "assets/jingze-and-cat-cutout.png",
-  photoAlt: "Jingze Zhang holding his cat",
+  photo: "assets/cat.png",
+  photoAlt: "Jingze Zhang’s gray and white tabby cat",
   links: [
-    { label: "Email", url: "mailto:zhangjingze21@gmail.com" },
+    { label: "Email", url: "mailto:jingzezhang2004@gmail.com" },
     { label: "CV", url: "", hidden: true },
     { label: "Google Scholar", url: "https://scholar.google.com/citations?user=eLzBddcAAAAJ&hl=en" },
-    { label: "GitHub", url: "https://github.com/zhangjingze21" }
+    { label: "GitHub", url: "https://github.com/zhangjingze21" },
+    { label: "Twitter", url: "https://x.com/jingze4042" },
+    { label: "WeChat", qrCode: "assets/wechat-qr.png" }
   ],
   publications: [
+    {
+      title: "Playing Soccer Like Humans Do: Learning Versatile and Agile Humanoid Soccer via Latent Motion Priors",
+      url: "https://arxiv.org/abs/2611.06564",
+      authors: "Haoyu Shao, Yunshen Wang, Jingze Zhang, Shaohang Zhu, Yong-Lu Li, Tianzhu Zhang, Baoxiong Jia, Siyuan Huang",
+      venue: "CoRL 2026",
+      bibtex: `@inproceedings{shao2026soccerbot,
+  title = {{Playing Soccer Like Humans Do: Learning Versatile and Agile Humanoid Soccer via Latent Motion Priors}},
+  author = {Shao, Haoyu and Wang, Yunshen and Zhang, Jingze and Zhu, Shaohang and Li, Yong-Lu and Zhang, Tianzhu and Jia, Baoxiong and Huang, Siyuan},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2611.06564}
+}`,
+      description: "SoccerBot learns from human motion capture to let a Unitree G1 move, trap, dribble, and kick the ball with a single policy.",
+      image: "assets/soccerbot.jpg",
+      imageAlt: "A Unitree G1 moving across the pitch, trapping the ball, dribbling, and shooting at goal",
+      imageSource: "https://soccerbot-humanoid.github.io/static/images/teaser_skills.jpg",
+      links: [
+        { label: "Paper", url: "https://arxiv.org/pdf/2611.06564" },
+        { label: "Project", url: "https://soccerbot-humanoid.github.io/" },
+        { label: "Interactive demo", url: "https://soccerbot-humanoid.github.io/play/" }
+      ]
+    },
     {
       title: "LARA: Latent Action Representation Alignment for Vision-Language-Action Models",
       url: "https://arxiv.org/abs/2606.07100",
       authors: "Mengya Liu*, Baoxiong Jia*, Jiangyong Huang, Jingze Zhang, Siyuan Huang",
       equalContribution: true,
       venue: "ICML 2026",
+      bibtex: `@inproceedings{pmlr-v306-liu26bl,
+  title = {{LARA}: Latent Action Representation Alignment for Vision-Language-Action Models},
+  author = {Liu, Mengya and Jia, Baoxiong and Huang, Jiangyong and Zhang, Jingze and Huang, Siyuan},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {306},
+  pages = {76855--76870},
+  publisher = {PMLR},
+  year = {2026},
+  url = {https://proceedings.mlr.press/v306/liu26bl.html}
+}`,
       description: "Aligns latent action representations with diffusion-based VLA policies to learn jointly from videos and robot demonstrations.",
       image: "assets/lara.png",
       imageAlt: "LARA framework aligning a latent action model and a vision-language-action policy",
@@ -51,6 +93,13 @@ window.homepageContent = {
       url: "https://arxiv.org/abs/2403.18036",
       authors: "Zan Wang, Yixin Chen, Baoxiong Jia, Puhao Li, Jinlu Zhang, Jingze Zhang, Tengyu Liu, Yixin Zhu, Wei Liang, Siyuan Huang",
       venue: "CVPR 2024 · Highlight",
+      bibtex: `@inproceedings{wang2024move,
+  title = {{Move as You Say, Interact as You Can: Language-guided Human Motion Generation with Scene Affordance}},
+  author = {Wang, Zan and Chen, Yixin and Jia, Baoxiong and Li, Puhao and Zhang, Jinlu and Zhang, Jingze and Liu, Tengyu and Zhu, Yixin and Liang, Wei and Huang, Siyuan},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year = {2024},
+  url = {https://arxiv.org/abs/2403.18036}
+}`,
       description: "Uses scene affordance to generate language-guided human motion in 3D environments.",
       image: "assets/afford-motion.png",
       imageAlt: "Language-guided motion generation results with predicted scene affordance maps",
@@ -64,11 +113,41 @@ window.homepageContent = {
   ],
   preprints: [
     {
+      title: "BeyondContact: Function-Aware Retargeting of Human–Object Interactions to Humanoids and New Objects",
+      url: "https://arxiv.org/abs/2612.08389",
+      authors: "Yusu Fang, Zhenyu Wei*, Jingze Zhang*, Jingya Wang, Baoxiong Jia, Siyuan Huang",
+      equalContribution: true,
+      venue: "arXiv preprint · 2026",
+      bibtex: `@article{fang2026beyondcontact,
+  title = {{BeyondContact}: Function-Aware Retargeting of Human--Object Interactions to Humanoids and New Objects},
+  author = {Fang, Yusu and Wei, Zhenyu and Zhang, Jingze and Wang, Jingya and Jia, Baoxiong and Huang, Siyuan},
+  journal = {arXiv preprint arXiv:2612.08389},
+  year = {2026},
+  url = {https://arxiv.org/abs/2612.08389}
+}`,
+      description: "Transfers human demonstrations to humanoids and new objects by preserving the role of each contact, such as supporting the body or moving an object.",
+      image: "assets/beyondcontact.jpg",
+      imageAlt: "A humanoid adapts a human sitting motion to a stool, a sofa, and other seats",
+      imageSource: "https://daydreamer-f.github.io/BeyondContact/figures/teaser.jpg",
+      links: [
+        { label: "Paper", url: "https://arxiv.org/pdf/2612.08389" },
+        { label: "Project", url: "https://daydreamer-f.github.io/BeyondContact/" },
+        { label: "GitHub", url: "https://github.com/Daydreamer-f/BeyondContact" }
+      ]
+    },
+    {
       title: "Spatial-Temporal Multi-Scale Quantization for Flexible Motion Generation",
       url: "https://arxiv.org/abs/2508.08991",
       authors: "Zan Wang*, Jingze Zhang*, Yixin Chen, Baoxiong Jia, Wei Liang, Siyuan Huang",
       equalContribution: true,
       venue: "arXiv preprint · 2025",
+      bibtex: `@article{wang2025spatial,
+  title = {Spatial-Temporal Multi-Scale Quantization for Flexible Motion Generation},
+  author = {Wang, Zan and Zhang, Jingze and Chen, Yixin and Jia, Baoxiong and Liang, Wei and Huang, Siyuan},
+  journal = {arXiv preprint arXiv:2508.08991},
+  year = {2025},
+  url = {https://arxiv.org/abs/2508.08991}
+}`,
       description: "Represents human motion with spatial and temporal multi-scale tokens for flexible generation, editing, and control.",
       image: "assets/msq.png",
       imageAlt: "Multi-scale motion quantization and decoded motions at three scales",
