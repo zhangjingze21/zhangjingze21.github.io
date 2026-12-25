@@ -113,6 +113,33 @@ window.homepageContent = {
   ],
   preprints: [
     {
+      title: "SteerWBC: Precise and Steerable Whole-Body Control for Humanoids",
+      url: "https://arxiv.org/abs/2612.40660",
+      authors: "Jingze Zhang, Ziyu Meng, Dianyi Yang, Min Yang, Haoyu Shao, Xianhao Wang, Zimeng Yuan, Song-Chun Zhu, Baoxiong Jia, Siyuan Huang",
+      venue: "arXiv preprint · 2026",
+      bibtex: `@misc{zhang2026steerwbc,
+  title  = {{SteerWBC}: Precise and Steerable Whole-Body Control for Humanoids},
+  author = {Zhang, Jingze and Meng, Ziyu and Yang, Dianyi and
+            Yang, Min and Shao, Haoyu and Wang, Xianhao and
+            Yuan, Zimeng and Zhu, Song-Chun and Jia, Baoxiong and
+            Huang, Siyuan},
+  year   = {2026},
+  eprint = {2612.40660},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.40660}
+}`,
+      description: "SteerWBC lets a humanoid precisely follow a wrist trajectory while coordinating its whole body to write in the air, reach, and manipulate objects.",
+      image: "assets/steerwbc.png",
+      imageAlt: "SteerWBC guides humanoids through air writing, pick-and-place, block stacking, and pen insertion.",
+      imageSource: "https://arxiv.org/html/2612.40660v1/teaser.png",
+      links: [
+        { label: "Paper", url: "https://arxiv.org/pdf/2612.40660" },
+        { label: "Project", url: "https://steerwbc.github.io/" },
+        { label: "Live Demo", url: "https://steerwbc.github.io/#live" }
+      ]
+    },
+    {
       title: "BeyondContact: Function-Aware Retargeting of Human–Object Interactions to Humanoids and New Objects",
       url: "https://arxiv.org/abs/2612.08389",
       authors: "Yusu Fang, Zhenyu Wei*, Jingze Zhang*, Jingya Wang, Baoxiong Jia, Siyuan Huang",

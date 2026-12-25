@@ -53,6 +53,7 @@ Each entry may also have a `url` to make the title a link. Set `hidden: true` on
 
 ## Publication sources
 
+- [SteerWBC](https://steerwbc.github.io/) — [arXiv preprint, 2026](https://arxiv.org/abs/2612.40660). [Live demo](https://steerwbc.github.io/#live).
 - [SoccerBot](https://soccerbot-humanoid.github.io/) — [Playing Soccer Like Humans Do](https://arxiv.org/abs/2611.06564), CoRL 2026.
 - [BeyondContact](https://daydreamer-f.github.io/BeyondContact/) — [arXiv preprint, 2026](https://arxiv.org/abs/2612.08389). Zhenyu Wei and Jingze Zhang contributed equally.
 - [LARA](https://lmy1001.github.io/ICML26_LARA/) — [ICML 2026 proceedings](https://proceedings.mlr.press/v306/liu26bl.html).
