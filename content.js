@@ -129,7 +129,7 @@ window.homepageContent = {
   primaryClass = {cs.RO},
   url = {https://arxiv.org/abs/2612.40660}
 }`,
-      description: "SteerWBC lets a humanoid precisely follow a wrist trajectory while coordinating its whole body to write in the air, reach, and manipulate objects.",
+      description: "SteerWBC makes controlling a humanoid as intuitive as controlling a pair of robot arms, providing a precise and flexible interface for higher-level intelligence.",
       image: "assets/steerwbc.png",
       imageAlt: "SteerWBC guides humanoids through air writing, pick-and-place, block stacking, and pen insertion.",
       imageSource: "https://arxiv.org/html/2612.40660v1/teaser.png",
