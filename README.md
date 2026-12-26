@@ -4,13 +4,13 @@ A single-page academic homepage for Jingze Zhang, with a cat avatar, biography, 
 
 ## Preview
 
-From this directory:
+From this directory, use a server with byte-range support for seeking in the video:
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+http-server . -a 127.0.0.1 -p 8000 -c-1 --no-dotfiles -d false
 ```
 
-Open http://127.0.0.1:8000/ in a browser. The site is also viewable directly from `index.html`.
+Open http://127.0.0.1:8000/#preprints in a browser. For a basic preview without `http-server`, run `python3 -m http.server 8000 --bind 127.0.0.1` or open `index.html` directly.
 
 ## Publish at zhangjingze21.github.io
 
@@ -60,6 +60,8 @@ Each entry may also have a `url` to make the title a link. Set `hidden: true` on
 - [Spatial-Temporal Multi-Scale Quantization](https://sites.google.com/view/msquantizer) — arXiv preprint, 2025; Zan Wang and Jingze Zhang contributed equally.
 - [Move as You Say, Interact as You Can](https://afford-motion.github.io/) — CVPR 2024, Highlight.
 
-Each paper's `imageSource` records where its local figure came from. Figures from the papers and project pages are displayed without cropping.
+Each paper's `imageSource` records where its local figure came from. Set `imageSize` to the original pixel width and height to reserve the correct space while loading. Images retain their aspect ratio. Click a figure to enlarge it, then click again to zoom into a detail. Escape closes the viewer.
+
+SteerWBC uses the [project cover](https://steerwbc.github.io/media/posters/demo-full.jpg) and the [real-time recording](https://steerwbc.github.io/media/videos/16_steerwbc_1x.mp4). Its muted 6× preview holds the final frame for two seconds and pauses off screen. The full recording loads only on click. Visitors who prefer reduced motion or data savings see a still image until they choose to play. Set `featured` on a paper to emphasize its title, or `highlight` on a link to emphasize a demo.
 
 The project uses local HTML, CSS, JavaScript, and image assets, with no build step or external font, analytics, or package dependency. The sibling `sources/` directory is synced reference material and is not part of this website.

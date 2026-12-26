@@ -25,9 +25,9 @@
     <meta name="twitter:description" content="Ph.D. student at Peking University and research intern at BIGAI. I’m building System 0 for humanoids.">
     <meta name="twitter:image" content="https://zhangjingze21.github.io/assets/social.png">
     <meta name="twitter:image:alt" content="Jingze Zhang 张竞择, Peking University and BIGAI, alongside a gray and white tabby cat.">
-    <link rel="stylesheet" href="styles.css">
-    <script defer src="content.js"></script>
-    <script defer src="site.js"></script>
+    <link rel="stylesheet" href="styles.css?v=figures-2">
+    <script defer src="content.js?v=figures-2"></script>
+    <script defer src="site.js?v=figures-2"></script>
   </head>
   <body>
     <a class="skip-link" href="#home">Skip to content</a>
@@ -72,6 +72,18 @@
         <ul id="updates-list" class="updates-list"></ul>
       </section>
     </main>
+    <dialog id="figure-viewer" aria-labelledby="figure-title">
+      <div class="figure-toolbar">
+        <h2 id="figure-title"></h2>
+        <button type="button" id="figure-zoom" aria-controls="figure-stage">Zoom in</button>
+        <span id="film-speed" hidden>Real time · 1×</span>
+        <button type="button" id="figure-close" aria-label="Close figure" autofocus>×</button>
+      </div>
+      <div id="figure-stage">
+        <img id="figure-detail" alt="">
+        <video id="figure-film" controls muted playsinline preload="none" hidden></video>
+      </div>
+    </dialog>
     <footer><span id="footer-name">Jingze Zhang</span><span>Personal academic homepage</span></footer>
     <noscript><p class="noscript-note">Please enable JavaScript to view the profile and papers.</p></noscript>
   </body>

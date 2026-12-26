@@ -53,6 +53,7 @@ window.homepageContent = {
 }`,
       description: "SoccerBot learns from human motion capture to let a Unitree G1 move, trap, dribble, and kick the ball with a single policy.",
       image: "assets/soccerbot.jpg",
+      imageSize: [1651, 597],
       imageAlt: "A Unitree G1 moving across the pitch, trapping the ball, dribbling, and shooting at goal",
       imageSource: "https://soccerbot-humanoid.github.io/static/images/teaser_skills.jpg",
       links: [
@@ -80,6 +81,7 @@ window.homepageContent = {
 }`,
       description: "Aligns latent action representations with diffusion-based VLA policies to learn jointly from videos and robot demonstrations.",
       image: "assets/lara.png",
+      imageSize: [2058, 720],
       imageAlt: "LARA framework aligning a latent action model and a vision-language-action policy",
       imageSource: "https://lmy1001.github.io/ICML26_LARA/assets/teaser.png",
       links: [
@@ -102,6 +104,7 @@ window.homepageContent = {
 }`,
       description: "Uses scene affordance to generate language-guided human motion in 3D environments.",
       image: "assets/afford-motion.png",
+      imageSize: [1304, 577],
       imageAlt: "Language-guided motion generation results with predicted scene affordance maps",
       imageSource: "https://arxiv.org/html/2403.18036v1/results_h3d.png",
       links: [
@@ -130,13 +133,20 @@ window.homepageContent = {
   url = {https://arxiv.org/abs/2612.40660}
 }`,
       description: "SteerWBC makes controlling a humanoid as intuitive as controlling a pair of robot arms, providing a precise and flexible interface for higher-level intelligence.",
-      image: "assets/steerwbc.png",
-      imageAlt: "SteerWBC guides humanoids through air writing, pick-and-place, block stacking, and pen insertion.",
-      imageSource: "https://arxiv.org/html/2612.40660v1/teaser.png",
+      featured: true,
+      image: "assets/steerwbc-writing.jpg",
+      imageSize: [1920, 1080],
+      imageAlt: "A Unitree G1 writes SteerWBC in the air, leaving a multicolored light trail.",
+      imageSource: "https://steerwbc.github.io/media/posters/demo-full.jpg",
+      video: {
+        preview: "assets/steerwbc-preview.mp4",
+        speed: 6,
+        original: "assets/steerwbc-realtime.mp4"
+      },
       links: [
         { label: "Paper", url: "https://arxiv.org/pdf/2612.40660" },
         { label: "Project", url: "https://steerwbc.github.io/" },
-        { label: "Live Demo", url: "https://steerwbc.github.io/#live" }
+        { label: "Live Demo", url: "https://steerwbc.github.io/#live", highlight: true }
       ]
     },
     {
@@ -154,6 +164,7 @@ window.homepageContent = {
 }`,
       description: "Transfers human demonstrations to humanoids and new objects by preserving the role of each contact, such as supporting the body or moving an object.",
       image: "assets/beyondcontact.jpg",
+      imageSize: [2400, 845],
       imageAlt: "A humanoid adapts a human sitting motion to a stool, a sofa, and other seats",
       imageSource: "https://daydreamer-f.github.io/BeyondContact/figures/teaser.jpg",
       links: [
@@ -177,6 +188,7 @@ window.homepageContent = {
 }`,
       description: "Represents human motion with spatial and temporal multi-scale tokens for flexible generation, editing, and control.",
       image: "assets/msq.png",
+      imageSize: [1277, 487],
       imageAlt: "Multi-scale motion quantization and decoded motions at three scales",
       imageSource: "https://arxiv.org/html/2508.08991v1/teaser_v2.png",
       links: [
